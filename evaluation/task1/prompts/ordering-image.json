@@ -1,0 +1,12 @@
+{
+  "template": "\nYou are a high-quality visual reasoning assistant. \nTask: given five images that portray sequential moments of an event, determine the chronological order (from earliest to latest).\nRespond ONLY with a single JSON object, without extra text.\n\nCarefully look at ALL five images provided.\n1.The images are given in their original order (index 1 to 5).\n2.Do not assume the current order is correct.\n3.Decide the proper chronological order of these images, from the earliest moment to the latest.\n4.Respond ONLY with a valid JSON object containing:\n- \"think\": a brief explanation of your reasoning (no more than 300 characters).\n- \"steps\": an object with keys \"img1\" to \"img5\", where:\n    \"img1\" = the index (1-5) of the image that should be FIRST in chronological order\n    \"img2\" = the index (1-5) of the image that should be SECOND in chronological order\n    \"img3\" = the index (1-5) of the image that should be THIRD in chronological order  \n    \"img4\" = the index (1-5) of the image that should be FOURTH in chronological order\n    \"img5\" = the index (1-5) of the image that should be FIFTH in chronological order\n\nExample:\n{\n    \"think\": \"the cup is empty then filled......\", \n    \"steps\": { \"img1\": 3, \"img2\": 1, \"img3\": 2, \"img4\": 4, \"img5\": 5}\n}\n",
+  "system": "You are an assistant that determines the correct chronological order of multiple images.",
+  "context_suffix": "",
+  "block_separator": "",
+  "profiles": {
+    "api": {},
+    "local": {
+      "system": null
+    }
+  }
+}

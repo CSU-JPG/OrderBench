@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+.pytest_cache/
+.cache/
+results/
+models/
+checkpoints/
+data/*
+!data/*.py
+!data/build_data.sh
+!data/README.md
+*.log

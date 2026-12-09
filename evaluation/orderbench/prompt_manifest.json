@@ -1,0 +1,148 @@
+[
+  {
+    "profile": "api",
+    "task": "ordering-image",
+    "source": "orderBench/code/task1_1.py",
+    "source_sha256": "b4f562b260a7b1dbb2f564bcc9c1ea7c396a2ba41d1772b723a848c6c470f184",
+    "asset": "evaluation/task1/prompts/ordering-image.json",
+    "asset_sha256": "6f73cba46e7cdc59aa5dda89e56964f15241e724538020eda6f79056c28524c8",
+    "fields_sha256": {
+      "template": "c9b086ddf372ab2d54d8407501655795a84079456041d0f583f9808f1287d4f2",
+      "system": "0935f7283572adf45b2d438f4f6a31642299bd9834ca25f20097e4d08fc408a0",
+      "context_suffix": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "block_separator": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "original_asset_sha256": "6c1816aa7e11d1fe4e989d0c328411c5e798ab1ee121763fab4302abdb4ba86d"
+  },
+  {
+    "profile": "api",
+    "task": "ordering-global",
+    "source": "orderBench/code/task1_2.py",
+    "source_sha256": "d99fb754c748f548a9c9f7fbb9df7d33ce2051b843632cd973de1b888511a115",
+    "asset": "evaluation/task1/prompts/ordering-global.json",
+    "asset_sha256": "056df4c2ecb6475382af20df2535059636fa3510e06224f25e20315b6b311a13",
+    "fields_sha256": {
+      "template": "7f5179bfcdf95f8da04447fe1400c80e2a99841f0546499522c971600666aebe",
+      "system": "0935f7283572adf45b2d438f4f6a31642299bd9834ca25f20097e4d08fc408a0",
+      "context_suffix": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "block_separator": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "original_asset_sha256": "490f77b6d8ef9c97ecf250952b0dda030c5dc8b9afd9759cba952883af370809"
+  },
+  {
+    "profile": "api",
+    "task": "ordering-block",
+    "source": "orderBench/code/task1_3.py",
+    "source_sha256": "7b013a335fa2719c689f6ca8e8f36bc9e7456038da477ff0d69816d225f8e6d7",
+    "asset": "evaluation/task1/prompts/ordering-block.json",
+    "asset_sha256": "330642748ddf3a6a9f0cd8481edaccaa2ca2746eee31f566210c3ebe3cbb982a",
+    "fields_sha256": {
+      "template": "574e502104b2e840e54ac9142770ebfe8bc2d1a25b782fb38d10569647c61146",
+      "system": "0935f7283572adf45b2d438f4f6a31642299bd9834ca25f20097e4d08fc408a0",
+      "context_suffix": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "block_separator": "b97c544a84475216011ac87c410f37db0b32611e0bd8a20a0d63ba6f0e7e1248"
+    },
+    "original_asset_sha256": "ec374bb16a766ec92676063dabe78b7bd5603b5f4a750e7c9e333f380844224a"
+  },
+  {
+    "profile": "api",
+    "task": "progress",
+    "source": "orderBench/code/task2.py",
+    "source_sha256": "ef6e4bb343078ac0d473de83b93c574e868fbf9b141aae20fe54b1145ef2d455",
+    "asset": "evaluation/task2/prompts/progress.json",
+    "asset_sha256": "13ca362d375bbf4d4df95e3765f371c9e5431f6b8ad6fd11af56694c42db6d6e",
+    "fields_sha256": {
+      "template": "3602932596da2bc16ed3f9cea734b9f274faaac6cb3d51de5b8e8186efe2015c",
+      "system": "751593b3d7286fe88a0dad02822fd2f4075df4d0a0024bac7d11b60666e50603",
+      "context_suffix": "60934a04a459697b1df13165774a19ef1c5756f8ec9d4e20adf12a72a81f87f5",
+      "block_separator": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "original_asset_sha256": "7b5b412492a3969d8de9e34a91994d91498ad5c2abfd2b0d0c366ef6e1b999f6"
+  },
+  {
+    "profile": "local",
+    "task": "ordering-image",
+    "source": "task1_1.py",
+    "source_sha256": "8ca3f22fe9e0778fa15fbb6cbae13a6dca30f6d3722331bac4537858ec0bf25e",
+    "asset": "evaluation/task1/prompts/ordering-image.json",
+    "asset_sha256": "6f73cba46e7cdc59aa5dda89e56964f15241e724538020eda6f79056c28524c8",
+    "fields_sha256": {
+      "template": "c9b086ddf372ab2d54d8407501655795a84079456041d0f583f9808f1287d4f2",
+      "context_suffix": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "block_separator": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "original_asset_sha256": "01f40021c99fd639915e7c3253bd4eaeec2db4435291dc4d9f0af7014f0ad6bc"
+  },
+  {
+    "profile": "local",
+    "task": "ordering-global",
+    "source": "task1_2.py",
+    "source_sha256": "9563aa73d580ddf582531d8e27e7b05d2e7f0e18d8088efc9b95a5f21a84ca96",
+    "asset": "evaluation/task1/prompts/ordering-global.json",
+    "asset_sha256": "056df4c2ecb6475382af20df2535059636fa3510e06224f25e20315b6b311a13",
+    "fields_sha256": {
+      "template": "7f5179bfcdf95f8da04447fe1400c80e2a99841f0546499522c971600666aebe",
+      "context_suffix": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "block_separator": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "original_asset_sha256": "bb9ba26cc6278b783911883995bb8b5ca779b70168835b6c3c24e0727ea6925e"
+  },
+  {
+    "profile": "local",
+    "task": "ordering-block",
+    "source": "task1_3.py",
+    "source_sha256": "88099af0b04ad0e8a9c7c5e20a4fb0739cb7b4b96180768ab6aff7634f718dca",
+    "asset": "evaluation/task1/prompts/ordering-block.json",
+    "asset_sha256": "330642748ddf3a6a9f0cd8481edaccaa2ca2746eee31f566210c3ebe3cbb982a",
+    "fields_sha256": {
+      "template": "574e502104b2e840e54ac9142770ebfe8bc2d1a25b782fb38d10569647c61146",
+      "context_suffix": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "block_separator": "b97c544a84475216011ac87c410f37db0b32611e0bd8a20a0d63ba6f0e7e1248"
+    },
+    "original_asset_sha256": "b54a84320f1072b155e94b9be0afd73fbda596b7e1ae7a44deb351a962a9449f"
+  },
+  {
+    "profile": "local",
+    "task": "progress",
+    "source": "task2.py",
+    "source_sha256": "0b8706aa34ac8f48ddba26c559e96501a55f718b7664829caf7e4a8e285612c8",
+    "asset": "evaluation/task2/prompts/progress.json",
+    "asset_sha256": "13ca362d375bbf4d4df95e3765f371c9e5431f6b8ad6fd11af56694c42db6d6e",
+    "fields_sha256": {
+      "template": "e0a656d792f9ec4494a9a97e5cc039aa66912a3f3ecadb84cea0ba080a24757e",
+      "context_suffix": "ac7393677ea405f2eeb1220fcf4d4e1d634bca9f5406b32b35c9cde9efb27372",
+      "block_separator": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "original_asset_sha256": "bc54dc35560cfb87e588d76c605315eb8a2300f6438bc8b52e96781ff623c58a"
+  },
+  {
+    "profile": "emu-daily",
+    "task": "future-frame",
+    "source": "config_task3.py",
+    "source_sha256": "dc37d8b6db10d40fe751ec06da5484f9b5470ed72aafb028117f686201faf1e8",
+    "asset": "evaluation/task3/prompts/daily.json",
+    "asset_sha256": "590b8e4a68a36fc40c9e78aba698dc64230fcc6914649edeb3ccdf629bcc5ad0",
+    "fields_sha256": {
+      "template": "1d3b03fa6ff8d27721cc63b7a9f071e01804d0ead001bad489e9b081025f460f",
+      "unconditional_prompt": "9f162b81d01d4c0cf9cadb9d947447108f951eef5f310400f947734657183dc3",
+      "unused_source_template": "084d9809bc348f06bc1863851d395c49e02167be44279b2e3c1d83ab12e41181",
+      "unused_source_unconditional_prompt": "20da8547020b9846ecdc022c1b2b739e334a0eb4cb118753a4da35abe379ef2e"
+    },
+    "original_asset_sha256": "590b8e4a68a36fc40c9e78aba698dc64230fcc6914649edeb3ccdf629bcc5ad0"
+  },
+  {
+    "profile": "emu-robot",
+    "task": "future-frame",
+    "source": "config_task3_robot.py",
+    "source_sha256": "a86da5f423e1f6373a564b99aa521041be893e5a0ff97d9509fbdce549158bdb",
+    "asset": "evaluation/task3/prompts/robot.json",
+    "asset_sha256": "dcde00801f57493dc521dc55d6f31f973b0b988cc5d449388ab7c772f224bce3",
+    "fields_sha256": {
+      "template": "1d3b03fa6ff8d27721cc63b7a9f071e01804d0ead001bad489e9b081025f460f",
+      "unconditional_prompt": "9f162b81d01d4c0cf9cadb9d947447108f951eef5f310400f947734657183dc3",
+      "unused_source_template": "b782c79c809d35648951635263cd892f572ad5b2c28113bf3384e0e6b37456e9",
+      "unused_source_unconditional_prompt": "20da8547020b9846ecdc022c1b2b739e334a0eb4cb118753a4da35abe379ef2e"
+    },
+    "original_asset_sha256": "dcde00801f57493dc521dc55d6f31f973b0b988cc5d449388ab7c772f224bce3"
+  }
+]

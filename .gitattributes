@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.webp binary
+*.json text eol=lf
+# Prompt integrity checks use the original bytes, including line endings.
+evaluation/task*/prompts/*.json -text !eol

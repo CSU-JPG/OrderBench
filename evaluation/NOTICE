@@ -1,0 +1,7 @@
+Portions of orderbench/emu.py, orderbench/future.py and task3/protocol.py adapt the Emu3.5
+four-frame inference workflow for OrderBench.
+
+Copyright 2025 BAAI. and/or its affiliates.
+SPDX-License-Identifier: Apache-2.0
+
+The license text is included in LICENSES/Apache-2.0.txt.

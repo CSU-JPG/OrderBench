@@ -1,0 +1,95 @@
+# OrderBench
+
+**A Unified Benchmark for Temporal and Causal Reasoning Across Multimodal, World-Model, and Embodied AI Systems**
+
+OrderBench evaluates three tasks on 4,000 five-frame sequences. Daily Life contains 2,000 sequences across 35 subcategories, and Robot contains 2,000 across 39.
+
+![OrderBench overview showing the three tasks](assert/overview.webp)
+
+## Installation
+
+Run these Bash commands from the repository root with Git and Conda installed.
+
+```bash
+conda create -n orderbench python=3.12 -y
+conda activate orderbench
+python -m pip install -r requirements.txt
+```
+
+This environment runs API inference and all three scorers. For a local model with its own dependencies, pass its Python executable with `--inference-python`. The first Task 3 scoring run downloads the CLIP and VGG weights to the local cache.
+
+## Prepare the data
+
+**Hugging Face release.** Paste the OrderBench dataset page URL at the prompt. The downloader places the manifests and images under `data/daily/` and `data/robot/`. To pin a dataset version, add `--revision COMMIT_HASH` to the download command.
+
+```bash
+read -rp "OrderBench Hugging Face dataset URL: " DATASET_URL
+python data/download.py --repo-url "$DATASET_URL"
+```
+
+**Your own annotations.** Place `raw_daily.json` and its images in `data/daily/`, or `raw_robot.json` and its images in `data/robot/`. Each record contains an event ID, its category and subcategory, a global description, and five image paths in chronological order. See the [annotation example](data/README.md#prepare-a-domain).
+
+For either source, select the domain and prepare it for evaluation. Set `DOMAIN=robot` to run the Robot domain.
+
+```bash
+DOMAIN=daily
+MANIFEST="data/${DOMAIN}/shuffled_${DOMAIN}.json"
+bash data/build_data.sh --domain "$DOMAIN" --verify-images
+```
+
+With raw input, the script checks the annotations and images, shuffles with seed 42, and validates the resulting manifest. With an existing shuffled manifest, it validates and reuses that file. Raw annotations are optional for this path. Use the released shuffled manifests for paper comparisons to preserve the selected camera views and presentation order.
+
+## Evaluate your model
+
+Each command evaluates every event in `$MANIFEST` and calculates the metrics automatically. All three tasks accept `--ids FILE` to select event IDs or `--limit N` to select the first N events.
+
+| Task | Model input | What is scored |
+|---|---|---|
+| `task1` · Temporal ordering | Five shuffled frames | The predicted chronological order. `--condition all` runs image-only, global-description and ordered-block conditions. |
+| `task2` · Event progress | The event goal and five shuffled frames | The order obtained by sorting the five predicted progress percentages. |
+| `task3` · Future-frame prediction | The first four chronological frames and the event description | The generated fifth frame compared with the held-out fifth frame. |
+
+### Local model
+
+For Tasks 1 and 2, set `MODEL_PATH` to the checkpoint and `TEXT_ADAPTER` to the adapter file. For Task 3, set `GENERATOR_PATH` and `IMAGE_ADAPTER` to the generator checkpoint and adapter. The [local inference guide](evaluation/README.md#local-inference) defines both adapter interfaces and describes the bundled Qwen and Emu loaders.
+
+```bash
+bash evaluation/evaluate_local.sh --task task1 --condition all --shuffled "$MANIFEST" \
+  --model "$MODEL_PATH" --local-adapter "$TEXT_ADAPTER" --prompt-profile api
+
+bash evaluation/evaluate_local.sh --task task2 --shuffled "$MANIFEST" \
+  --model "$MODEL_PATH" --local-adapter "$TEXT_ADAPTER" --prompt-profile api
+
+bash evaluation/evaluate_local.sh --task task3 --domain "$DOMAIN" --shuffled "$MANIFEST" \
+  --model "$GENERATOR_PATH" --local-adapter "$IMAGE_ADAPTER"
+```
+
+### API
+
+Export `OPENAI_API_KEY` and set `OPENAI_BASE_URL` and `VISION_MODEL` for your OpenAI-compatible vision endpoint. For Task 3, the vision model describes the next frame and a text-to-image model renders it. Set `IMAGE_BASE_URL` and `IMAGE_MODEL` for that endpoint. Export `ORDERBENCH_IMAGE_API_KEY` when the endpoints differ. Choose a resolution supported by the renderer.
+
+```bash
+bash evaluation/evaluate_api.sh --task task1 --condition all --shuffled "$MANIFEST" \
+  --model "$VISION_MODEL" --base-url "$OPENAI_BASE_URL" --prompt-profile api
+
+bash evaluation/evaluate_api.sh --task task2 --shuffled "$MANIFEST" \
+  --model "$VISION_MODEL" --base-url "$OPENAI_BASE_URL" --prompt-profile api
+
+bash evaluation/evaluate_api.sh --task task3 --domain "$DOMAIN" --shuffled "$MANIFEST" \
+  --model "$VISION_MODEL" --base-url "$OPENAI_BASE_URL" --image-provider openai \
+  --image-model "$IMAGE_MODEL" --image-base-url "$IMAGE_BASE_URL" --image-size 1024x1024
+```
+
+The local and API commands use the same Task 1 and Task 2 prompt variants for comparison. For the native DashScope image API, see the [API guide](evaluation/README.md#api-inference).
+
+## Evaluation outputs
+
+Each command creates `results/<task>/<model-or-run-name>_<number>/`. Use `--results-root DIR` to change the output location. Open `run.json` for the run status and `truth.json` for the exact events selected.
+
+| Task | Output inside the run directory |
+|---|---|
+| Task 1 | Each `ordering-*` condition contains `predictions.json`, `metrics.json` and per-event `metrics.csv`. |
+| Task 2 | `progress/` contains the predictions and the same ranking reports as Task 1, including exact accuracy, L, K and P. |
+| Task 3 | `future-frame/generated/` contains the images. `future-frame/metrics.json` reports CLIP, LPIPS, SSIM and the number of successfully scored image pairs. |
+
+See the [metrics guide](evaluation/README.md#metrics) to rescore saved predictions.
