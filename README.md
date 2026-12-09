@@ -51,7 +51,7 @@ Each command evaluates every event in `$MANIFEST` and calculates the metrics aut
 
 ### Local model
 
-For Tasks 1 and 2, set `MODEL_PATH` to the checkpoint and `TEXT_ADAPTER` to the adapter file. For Task 3, set `GENERATOR_PATH` and `IMAGE_ADAPTER` to the generator checkpoint and adapter. The [local inference guide](evaluation/README.md#local-inference) defines both adapter interfaces and describes the bundled Qwen and Emu loaders.
+For Tasks 1 and 2, set `MODEL_PATH` to the checkpoint and `TEXT_ADAPTER` to the adapter file. For Task 3, set `GENERATOR_PATH` and `IMAGE_ADAPTER` to the generator checkpoint and adapter. The [local inference guide](evaluation/README.md#local-inference) defines both adapter interfaces and describes the bundled Qwen loader for Tasks 1 and 2.
 
 ```bash
 bash evaluation/evaluate_local.sh --task task1 --condition all --shuffled "$MANIFEST" \

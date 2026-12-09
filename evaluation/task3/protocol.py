@@ -1,28 +1,11 @@
-"""Four-frame conditioning and the Emu3.5 source prompt.
+"""Prepare the four conditioning frames for next-frame prediction.
 
 Copyright 2025 BAAI. and/or its affiliates.
 SPDX-License-Identifier: Apache-2.0
 """
 import hashlib
-from pathlib import Path
 
 from orderbench.data import resolve_image, validate_record
-from orderbench.io import read_json
-
-CONFIG_ROOT = Path(__file__).parent / 'prompts'
-
-
-def load_config(domain):
-    if domain not in ('daily', 'robot'):
-        raise ValueError('Unknown domain')
-    return read_json(CONFIG_ROOT / (domain + '.json'))
-
-
-def build_source_prompts(asset, context, image_tokens):
-    # infer_task3.py uses STAGE1_PROMPT, not the unused cfg.template.
-    prompt = asset['template'].strip().format(context=context.strip())
-    return (prompt.replace('<|IMAGE|>', image_tokens),
-            asset['unconditional_prompt'].replace('<|IMAGE|>', image_tokens))
 
 
 def prepare_job(item, args, seed):

@@ -1,10 +1,9 @@
-"""Direct four-frame Emu generation, adapted from the authors' infer_task3.py.
+"""Generate or replay the fifth frame of an event.
 
 Copyright 2025 BAAI. and/or its affiliates.
 SPDX-License-Identifier: Apache-2.0
 Release adaptations: portable configuration, strict inputs, atomic outputs and resume.
 """
-import copy
 import hashlib
 import os
 from pathlib import Path
@@ -14,7 +13,7 @@ import tempfile
 from .data import load_records, index_records, resolve_image
 from .io import read_json, save_json, content_digest, file_digest
 from .messages import verify_prompts
-from task3.protocol import build_source_prompts, load_config, prepare_job
+from task3.protocol import prepare_job
 from .runner import checkpoint_digest
 
 
@@ -23,14 +22,13 @@ def add_parser(subs):
     p.add_argument('--input',required=True); p.add_argument('--image-root',required=True)
     p.add_argument('--output',required=True); p.add_argument('--generated-root',required=True)
     p.add_argument('--domain',choices=('daily','robot'),required=True)
-    p.add_argument('--backend',choices=('emu','custom','api','replay'),default='emu')
+    p.add_argument('--backend',choices=('custom','api','replay'),default='custom')
     p.add_argument('--local-adapter',help='Python file implementing the custom local generation adapter')
-    p.add_argument('--emu-repo'); p.add_argument('--model'); p.add_argument('--vision-tokenizer')
-    p.add_argument('--text-tokenizer'); p.add_argument('--device-map',default='auto')
-    p.add_argument('--vq-device', default='cuda', help='Device for the Emu vision tokenizer')
+    p.add_argument('--model')
+    p.add_argument('--device-map',default='auto')
     p.add_argument('--replay-file'); p.add_argument('--replay-root')
     p.add_argument('--num-workers',type=int,default=1); p.add_argument('--worker-id',type=int,default=0)
-    p.add_argument('--limit',type=int); p.add_argument('--seed',type=int)
+    p.add_argument('--limit',type=int); p.add_argument('--seed',type=int,default=6666)
     p.add_argument('--seed-mode',choices=('source','per-sample'),default='source')
     p.add_argument('--no-proto',action='store_true')
     p.add_argument('--resume',action='store_true'); p.add_argument('--retry-failed',action='store_true')
@@ -39,7 +37,7 @@ def add_parser(subs):
     add_api_arguments(p)
 
 
-def make_backend(args,asset):
+def make_backend(args):
     if args.backend == 'custom':
         from .local_adapter import load_adapter
         return load_adapter(args)
@@ -56,8 +54,7 @@ def make_backend(args,asset):
                 with Image.open(resolve_image(args.replay_root,answer.get('generated_image'))) as im:
                     return {'image':im.convert('RGB'),'image_count':1}
         return Replay()
-    from .emu import EmuBackend
-    return EmuBackend(args,asset)
+    raise ValueError(f'Unknown generation backend: {args.backend}')
 
 
 def output_valid(row,root):
@@ -82,14 +79,25 @@ def atomic_artifact(path,writer):
         if os.path.exists(tmp):os.unlink(tmp)
 
 
+def matches_config(saved, current):
+    if isinstance(saved, dict) and 'vision_tokenizer' in saved:
+        # Earlier checkpoints for these backends also recorded unused loader defaults.
+        saved = saved.copy()
+        if (saved.pop('vision_tokenizer') is not None or saved.pop('text_tokenizer', None) is not None
+                or saved.pop('vq_device', None) not in ('cuda', 'cuda:0')):
+            return False
+        if current['backend'] == 'replay':
+            saved.pop('prompt_sha256', None)
+    return saved == current
+
+
 def run_generation(args):
     if args.num_workers<1 or not 0<=args.worker_id<args.num_workers:
         raise ValueError('Require num-workers > 0 and 0 <= worker-id < num-workers')
     if args.limit is not None and args.limit<1:raise ValueError('--limit must be positive')
     if args.retry_failed and not args.resume:raise ValueError('--retry-failed requires --resume')
     verify_prompts()
-    asset = load_config(args.domain) if args.backend in ('emu', 'replay') else None
-    seed = args.seed if args.seed is not None else (asset['config']['seed'] if asset else 6666)
+    seed = args.seed
     records=load_records(args.input)
     records=records[:args.limit] if args.limit else records
     records=records[args.worker_id::args.num_workers]
@@ -97,17 +105,18 @@ def run_generation(args):
     jobs=[prepare_job(item,args,seed) for item in records]
     output=Path(args.output).resolve();root=Path(args.generated_root).resolve()
     if output==Path(args.input).resolve():raise ValueError('Output must differ from input')
-    config={k:getattr(args,k) for k in ('domain','backend','model','vision_tokenizer','text_tokenizer',
-            'device_map','vq_device','num_workers','worker_id','limit','seed_mode','no_proto')}
+    config={k:getattr(args,k) for k in ('domain','backend','model','device_map',
+            'num_workers','worker_id','limit','seed_mode','no_proto')}
     config.update(seed=seed,input_sha256=file_digest(args.input),
                   image_root=str(Path(args.image_root).resolve()),generated_root=str(root),output=str(output),
                   images_sha256=content_digest([(j['id'],[file_digest(p) for p in j['reference_image_paths']]) for j in jobs]))
-    if asset is not None:
-        config['prompt_sha256'] = content_digest(asset)
     if args.backend == 'custom':
-        if not args.local_adapter or not Path(args.local_adapter).is_file():
-            raise ValueError('Custom generation needs --local-adapter pointing to a Python file')
-        config['local_adapter_sha256'] = file_digest(args.local_adapter)
+        if args.local_adapter:
+            if not Path(args.local_adapter).is_file():
+                raise ValueError('--local-adapter must point to an existing Python file')
+            config['local_adapter_sha256'] = file_digest(args.local_adapter)
+        elif not args.dry_run:
+            raise ValueError('Custom generation requires --local-adapter')
     elif args.backend == 'api':
         from task3.api_generation import api_config, prepare_api_job
         config['api'] = api_config(args)
@@ -120,20 +129,11 @@ def run_generation(args):
         config.update(replay_sha256=file_digest(args.replay_file),replay_root=str(Path(args.replay_root).resolve()),
                       replay_images_sha256=content_digest([(r['id'],file_digest(resolve_image(args.replay_root,r['generated_image'])))
                           for r in replay if r.get('generated_image') and r.get('success') is not False]))
-    elif not args.dry_run:
-        if not args.emu_repo or not args.model or not args.vision_tokenizer:
-            raise ValueError('Emu needs --emu-repo, --model and --vision-tokenizer')
-        repo=Path(args.emu_repo).resolve()
-        if not (repo/'src/utils/model_utils.py').is_file():raise ValueError('Invalid Emu source checkout')
-        config.update(emu_repo=str(repo),upstream_sha256=content_digest([(p.relative_to(repo).as_posix(),file_digest(p))
-                      for p in sorted((repo/'src').rglob('*.py'))]))
     if args.dry_run:
         preview = {'dry_run': True, 'total': len(jobs), 'config': config, 'first_job': jobs[0]}
         if args.backend == 'api':
             from task3.api_generation import api_prompt
             preview['description_prompt'] = api_prompt(jobs[0]['context'])
-        elif asset is not None:
-            preview['prompt_before_image_encoding'] = build_source_prompts(asset, jobs[0]['context'], '<|IMAGE|>')[0]
         return preview
     meta=Path(str(output)+'.meta.json');owner=root/'.orderbench-generation.json'
     root.mkdir(parents=True,exist_ok=True)
@@ -145,11 +145,11 @@ def run_generation(args):
         previous={}
         if output.exists() or meta.exists():
             if not args.resume:raise FileExistsError('Output exists; choose a new path or --resume')
-            if not meta.is_file() or read_json(meta).get('config')!=config:raise ValueError('Resume configuration differs')
+            if not meta.is_file() or not matches_config(read_json(meta).get('config'), config):raise ValueError('Resume configuration differs')
             previous=index_records(load_records(output,allow_empty=True)) if output.exists() else {}
         elif args.resume:raise ValueError('No checkpoint to resume')
         if owner.exists():
-            if read_json(owner)!=config:raise ValueError('Generated directory belongs to a different experiment')
+            if not matches_config(read_json(owner), config):raise ValueError('Generated directory belongs to a different experiment')
         elif any(p!=lock for p in root.iterdir()):
             raise ValueError('Use an empty generated directory for a new experiment')
         ids={item['id']:item for item in records}
@@ -172,7 +172,7 @@ def run_generation(args):
                  'source_record_sha256':content_digest(item),'seed_mode':args.seed_mode,'sample_seed':job['seed'],'success':False}
             try:
                 if backend is None:
-                    backend=make_backend(args,copy.deepcopy(asset))
+                    backend=make_backend(args)
                     random.seed(seed+args.worker_id)  # Source seeds after model initialization.
                 result=backend.generate(job)
                 from PIL import Image

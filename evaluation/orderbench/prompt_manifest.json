@@ -114,35 +114,5 @@
       "block_separator": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "original_asset_sha256": "bc54dc35560cfb87e588d76c605315eb8a2300f6438bc8b52e96781ff623c58a"
-  },
-  {
-    "profile": "emu-daily",
-    "task": "future-frame",
-    "source": "config_task3.py",
-    "source_sha256": "dc37d8b6db10d40fe751ec06da5484f9b5470ed72aafb028117f686201faf1e8",
-    "asset": "evaluation/task3/prompts/daily.json",
-    "asset_sha256": "590b8e4a68a36fc40c9e78aba698dc64230fcc6914649edeb3ccdf629bcc5ad0",
-    "fields_sha256": {
-      "template": "1d3b03fa6ff8d27721cc63b7a9f071e01804d0ead001bad489e9b081025f460f",
-      "unconditional_prompt": "9f162b81d01d4c0cf9cadb9d947447108f951eef5f310400f947734657183dc3",
-      "unused_source_template": "084d9809bc348f06bc1863851d395c49e02167be44279b2e3c1d83ab12e41181",
-      "unused_source_unconditional_prompt": "20da8547020b9846ecdc022c1b2b739e334a0eb4cb118753a4da35abe379ef2e"
-    },
-    "original_asset_sha256": "590b8e4a68a36fc40c9e78aba698dc64230fcc6914649edeb3ccdf629bcc5ad0"
-  },
-  {
-    "profile": "emu-robot",
-    "task": "future-frame",
-    "source": "config_task3_robot.py",
-    "source_sha256": "a86da5f423e1f6373a564b99aa521041be893e5a0ff97d9509fbdce549158bdb",
-    "asset": "evaluation/task3/prompts/robot.json",
-    "asset_sha256": "dcde00801f57493dc521dc55d6f31f973b0b988cc5d449388ab7c772f224bce3",
-    "fields_sha256": {
-      "template": "1d3b03fa6ff8d27721cc63b7a9f071e01804d0ead001bad489e9b081025f460f",
-      "unconditional_prompt": "9f162b81d01d4c0cf9cadb9d947447108f951eef5f310400f947734657183dc3",
-      "unused_source_template": "b782c79c809d35648951635263cd892f572ad5b2c28113bf3384e0e6b37456e9",
-      "unused_source_unconditional_prompt": "20da8547020b9846ecdc022c1b2b739e334a0eb4cb118753a4da35abe379ef2e"
-    },
-    "original_asset_sha256": "dcde00801f57493dc521dc55d6f31f973b0b988cc5d449388ab7c772f224bce3"
   }
 ]

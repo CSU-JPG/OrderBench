@@ -45,10 +45,6 @@ def parser(backend=None):
     p.add_argument('--timeout', type=float, default=120)
     p.add_argument('--device-map', default='auto')
     p.add_argument('--max-new-tokens', type=int, default=2048)
-    p.add_argument('--emu-repo', type=Path, help='Emu source checkout for built-in local image generation')
-    p.add_argument('--vision-tokenizer', type=Path, help='Vision tokenizer for the built-in Emu loader')
-    p.add_argument('--text-tokenizer', type=Path, help='Override the text tokenizer bundled with the Emu checkout')
-    p.add_argument('--vq-device', help='Device for the Emu vision tokenizer (default: current CUDA device)')
     p.add_argument('--image-model', help='Task 3 API second-stage text-to-image model ID')
     p.add_argument('--image-provider', choices=('dashscope','openai'), default='dashscope')
     p.add_argument('--image-base-url', help='Image service endpoint')
@@ -91,8 +87,7 @@ def check_options(args):
         if args.backend == 'api' and not args.image_model:
             raise ValueError('Task3 API requires --model for description and --image-model for generation')
         if args.backend == 'local' and not args.local_adapter and not args.dry_run:
-            if not args.emu_repo or not args.vision_tokenizer:
-                raise ValueError('Provide --emu-repo and --vision-tokenizer, or a --local-adapter for your model')
+            raise ValueError('Task 3 local generation requires --local-adapter for your model')
 
 
 def run_directory(args):
@@ -129,12 +124,12 @@ def text_command(args, protocol, truth, predictions):
 
 
 def image_command(args, truth, predictions, images):
-    backend = 'api' if args.backend == 'api' else ('custom' if args.local_adapter else 'emu')
+    backend = 'api' if args.backend == 'api' else 'custom'
     command = [args.inference_python, HERE/'eval_script.py', 'generate', '--backend', backend,
                '--domain', args.domain, '--input', truth, '--image-root', args.image_root,
                '--model', args.model, '--output', predictions, '--generated-root', images,
                '--device-map', args.device_map]
-    options = ('local_adapter','emu_repo','vision_tokenizer','text_tokenizer','vq_device') if args.backend == 'local' else (
+    options = ('local_adapter',) if args.backend == 'local' else (
         'base_url','image_model','image_provider','image_base_url','image_size','timeout')
     for key in options:
         value = getattr(args, key)

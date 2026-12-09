@@ -39,16 +39,7 @@ bash evaluation/evaluate_local.sh --task task3 --domain daily \
   --local-adapter "$ADAPTER_FILE"
 ```
 
-**Emu3.5.** For the built-in direct generator, set `EMU_REPO` to the upstream source checkout, `MODEL_PATH` to the model weights, `VISION_TOKENIZER` to the vision tokenizer and `EMU_PYTHON` to the interpreter in the Emu environment. The scoring dependencies stay in the environment that launches the command.
-
-```bash
-bash evaluation/evaluate_local.sh --task task3 --domain robot \
-  --shuffled data/robot/shuffled_robot.json --model "$MODEL_PATH" \
-  --emu-repo "$EMU_REPO" --vision-tokenizer "$VISION_TOKENIZER" \
-  --inference-python "$EMU_PYTHON"
-```
-
-The adapter uses the supplied domain-specific prompt and sampling configuration. Its upstream revision is `8fcf1da48f9c5252fe0a0b8dc842e07b6efcd745`. Adapted code carries the [upstream notice](NOTICE) and [license](LICENSES/Apache-2.0.txt).
+For a generator with its own Python environment, add `--inference-python "$MODEL_PYTHON"`. The environment that launches the command computes the metrics.
 
 ## API inference
 
@@ -80,7 +71,6 @@ Use `ORDERBENCH_IMAGE_API_KEY` for a separate image endpoint. The native DashSco
 | `--limit N` | Evaluate the first N events in the manifest or, with `--ids`, the first N selected IDs. |
 | `--results-root DIR`, `--run-name NAME` | Set the output root and experiment label. Successive runs create `NAME_1`, `NAME_2`, and so on. |
 | `--inference-python PATH` | Run the model in a separate interpreter while scoring in the current one. |
-| `--vq-device DEVICE`, `--text-tokenizer DIR` | Choose the Emu vision tokenizer's device or supply a text tokenizer from a separate directory. |
 | `--device cpu` or `cuda` | Select the Task 3 **scoring** device. The default is CPU. |
 
 For inference alone, [run_local_model.py](run_local_model.py) and [run_api.py](run_api.py) accept the lower-level Task 1/2 names `ordering-image`, `ordering-global`, `ordering-block` and `progress`. These scripts take `--input` and `--output`, save a checkpoint after each event, and support `--resume` and `--retry-failed`. To see the Task 3 generation and checkpoint options, run `python evaluation/eval_script.py generate --help`.

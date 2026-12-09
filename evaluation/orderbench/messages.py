@@ -6,7 +6,6 @@ from pathlib import Path
 from .data import resolve_image
 from task1 import protocol as ordering
 from task2 import protocol as progress
-from task3.protocol import CONFIG_ROOT
 
 EVALUATION = Path(__file__).resolve().parents[1]
 MANIFEST = Path(__file__).parent / 'prompt_manifest.json'
@@ -34,18 +33,11 @@ def load_prompt(profile, task):
 def verify_prompts():
     records = json.loads(MANIFEST.read_text(encoding='utf-8'))
     expected = {(profile, task) for profile in PROFILES for task in TASKS}
-    expected.update({('emu-daily', 'future-frame'), ('emu-robot', 'future-frame')})
     if len(records) != len(expected) or {(row['profile'], row['task']) for row in records} != expected:
         raise ValueError('Prompt manifest is incomplete or contains unexpected source variants')
     for row in records:
-        if row['profile'] in PROFILES:
-            p = prompt_path(row['task'])
-            asset = load_prompt(row['profile'], row['task'])
-        elif row['profile'] in ('emu-daily', 'emu-robot'):
-            p = CONFIG_ROOT / (row['profile'][4:] + '.json')
-            asset = json.loads(p.read_text(encoding='utf-8'))
-        else:
-            raise ValueError('Unknown source profile in prompt manifest')
+        p = prompt_path(row['task'])
+        asset = load_prompt(row['profile'], row['task'])
         if p != EVALUATION.parent / row['asset']:
             raise ValueError('Unexpected prompt manifest path: ' + row['asset'])
         if hashlib.sha256(p.read_bytes()).hexdigest() != row['asset_sha256']:
@@ -54,7 +46,7 @@ def verify_prompts():
             value = asset[field]
             if hashlib.sha256(value.encode('utf-8')).hexdigest() != digest:
                 raise ValueError('Prompt field was modified: ' + field)
-    return {'task_prompts': len(TASKS), 'generation_configs': 2}
+    return {'task_prompts': len(TASKS), 'generation_configs': 0}
 
 
 def build_messages(item, task, profile, image_root):
