@@ -43,7 +43,7 @@ python data/check_data.py --stage shuffled --input data/daily/shuffled_daily.jso
 
 ## Event annotations
 
-The builder requires a unique nonempty `id`, nonempty `type`, `subtype` and `global_annotation`. The chronological raw field is `image_paths` or the legacy `image_paths_main`. For conflicting chronological fields, select the intended field with `--frames-field`. Optional `per_image_annotations` may be empty or contain five nonempty strings. Use relative image paths with forward slashes.
+The builder requires a unique nonempty `id`, nonempty `type`, `subtype` and `global_annotation`. The chronological raw field is `image_paths` or the legacy `image_paths_main`. For conflicting chronological fields, select the intended field with `--frames-field`. The optional `per_image_annotations` field accepts an empty list or five nonempty strings. Use relative image paths with forward slashes.
 
 With the single raw event above and the default seed, the builder writes the following record inside the output array.
 
@@ -103,4 +103,4 @@ The included runners do this conversion automatically and preserve raw responses
 
 `generated_image` is relative to `--generated-root`. The evaluator compares it with `selected_images[4]` under `--image-root`. Missing, corrupt or out-of-root images, records marked `success: false`, and nonfinite scores are reported per sample. Means include only successfully evaluated pairs, and coverage is always included.
 
-The optional direct generator adds `source_record_sha256` and `image_sha256`. The evaluator verifies these when present. External mappings with only ID/path are supported but counted as `unverified_source_mappings`; ensure they refer to the correct domain and truth manifest. No filename intersection silently removes unmatched samples.
+The generation runner adds `source_record_sha256` and `image_sha256`. The evaluator verifies these when present. External mappings with only ID/path are supported but counted as `unverified_source_mappings`; ensure they refer to the correct domain and truth manifest. No filename intersection silently removes unmatched samples.

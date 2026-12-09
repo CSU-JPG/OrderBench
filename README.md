@@ -8,7 +8,7 @@ OrderBench evaluates three tasks on 4,000 five-frame sequences. Daily Life conta
 
 ## Installation
 
-Run these Bash commands from the repository root with Git and Conda installed.
+Download the repository and open Bash in its root directory. Install Git and Conda, then create the Python 3.12 environment.
 
 ```bash
 conda create -n orderbench python=3.12 -y
@@ -51,7 +51,16 @@ Each command evaluates every event in `$MANIFEST` and calculates the metrics aut
 
 ### Local model
 
-For Tasks 1 and 2, set `MODEL_PATH` to the checkpoint and `TEXT_ADAPTER` to the adapter file. For Task 3, set `GENERATOR_PATH` and `IMAGE_ADAPTER` to the generator checkpoint and adapter. The [local inference guide](evaluation/README.md#local-inference) defines both adapter interfaces and describes the bundled Qwen loader for Tasks 1 and 2.
+Connect your local model through a Python adapter. The [local inference guide](evaluation/README.md#local-inference) defines the text and image adapter interfaces and describes the bundled Qwen loader for Tasks 1 and 2.
+
+Set the variables for the task you are running in the same Bash session.
+
+| Variable | Value |
+|---|---|
+| `MODEL_PATH` | The local text/vision model checkpoint path or model ID for Tasks 1 and 2. |
+| `TEXT_ADAPTER` | The Python adapter file for that model. |
+| `GENERATOR_PATH` | The image generator checkpoint path or model ID for Task 3. |
+| `IMAGE_ADAPTER` | The Python adapter file for that generator. |
 
 ```bash
 bash evaluation/evaluate_local.sh --task task1 --condition all --shuffled "$MANIFEST" \
@@ -66,7 +75,17 @@ bash evaluation/evaluate_local.sh --task task3 --domain "$DOMAIN" --shuffled "$M
 
 ### API
 
-Export `OPENAI_API_KEY` and set `OPENAI_BASE_URL` and `VISION_MODEL` for your OpenAI-compatible vision endpoint. For Task 3, the vision model describes the next frame and a text-to-image model renders it. Set `IMAGE_BASE_URL` and `IMAGE_MODEL` for that endpoint. Export `ORDERBENCH_IMAGE_API_KEY` when the endpoints differ. Choose a resolution supported by the renderer.
+Tasks 1 and 2 use an OpenAI-compatible vision endpoint. For Task 3, the vision model describes the next frame and a text-to-image model renders it. Configure the vision endpoint in the same Bash session.
+
+```bash
+read -rp "Vision API base URL: " OPENAI_BASE_URL
+read -rp "Vision model ID: " VISION_MODEL
+read -rsp "Vision API key: " OPENAI_API_KEY
+printf '\n'
+export OPENAI_API_KEY
+```
+
+For Task 3, also set `IMAGE_BASE_URL` and `IMAGE_MODEL` to the image endpoint and renderer ID, and export `ORDERBENCH_IMAGE_API_KEY` for a separate image endpoint. Choose an `--image-size` supported by the renderer.
 
 ```bash
 bash evaluation/evaluate_api.sh --task task1 --condition all --shuffled "$MANIFEST" \

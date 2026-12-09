@@ -14,7 +14,7 @@ Run commands from the repository root. Both [evaluate_local.sh](evaluate_local.s
 | `--task task2` | The goal and five shuffled images. Assign each a finite progress percentage in [0, 100]. The evaluator sorts them in ascending order, keeping display order for ties. |
 | `--task task3 --domain daily` or `robot` | Four chronological frames and the global description. Generate frame five. Its pixels serve as the scoring target. |
 
-Task 1 defaults to all three conditions. The paper's main temporal-ordering table uses `image`. Prompts are grouped under [task1](task1/prompts), [task2](task2/prompts) and [task3](task3/prompts). Task 1/2 preserve the original local and API prompt variants, including system messages. Pass the same `--prompt-profile api` or `--prompt-profile local` on both transports for a matched comparison. By default each uses its historical variant and requests greedy decoding.
+Task 1 defaults to all three conditions. The paper's main temporal-ordering table uses `image`. Prompts are grouped under [task1](task1/prompts), [task2](task2/prompts) and [task3](task3/prompts). Task 1/2 preserve the original local and API prompt variants, including system messages. Pass the same `--prompt-profile api` or `--prompt-profile local` on both transports for a matched comparison. The local entry point defaults to `local`, and the API entry point defaults to `api`. Both request greedy decoding.
 
 ## Local inference
 
