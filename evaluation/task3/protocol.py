@@ -5,7 +5,7 @@ SPDX-License-Identifier: Apache-2.0
 """
 import hashlib
 
-from orderbench.data import resolve_image, validate_record
+from eval.data import resolve_image, validate_record
 
 
 def prepare_job(item, args, seed):

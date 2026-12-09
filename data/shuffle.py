@@ -7,8 +7,8 @@ import sys
 import tempfile
 
 from check_data import VIEWS, add_image_arguments, check_records, require_valid
-from orderbench.data import chronological_images, load_records
-from orderbench.io import save_json
+from eval.data import chronological_images, load_records
+from eval.io import save_json
 
 
 def shuffled_records(rows, seed=42, frames_field=None):

@@ -1,4 +1,4 @@
-Portions of orderbench/future.py and task3/protocol.py adapt the four-frame
+Portions of eval/future.py and task3/protocol.py adapt the four-frame
 inference workflow from infer_task3.py for OrderBench.
 
 Copyright 2025 BAAI. and/or its affiliates.

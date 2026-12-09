@@ -11,9 +11,9 @@ import re
 import time
 from urllib.parse import quote, urlsplit
 
-from orderbench.backends import to_openai
-from orderbench.data import resolve_image
-from orderbench.io import content_digest, read_json
+from eval.backends import to_openai
+from eval.data import resolve_image
+from eval.io import content_digest, read_json
 
 
 PROMPT = Path(__file__).parent / "prompts" / "api-description.json"

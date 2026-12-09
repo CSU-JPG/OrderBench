@@ -1,7 +1,7 @@
 """Prepare data, run model inference and evaluate OrderBench predictions."""
 import sys
 
-from orderbench.__main__ import main as evaluate
+from eval.__main__ import main as evaluate
 
 
 def main(argv=None):

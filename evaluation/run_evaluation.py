@@ -6,8 +6,8 @@ import re
 import subprocess
 import sys
 
-from orderbench.data import load_records, select_records, validate_record
-from orderbench.io import file_digest, read_json, save_json
+from eval.data import load_records, select_records, validate_record
+from eval.io import file_digest, read_json, save_json
 
 
 HERE = Path(__file__).resolve().parent

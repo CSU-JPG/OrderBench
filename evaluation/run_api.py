@@ -6,7 +6,7 @@ All data/model/output paths are supplied by the caller.
 """
 import sys
 
-from orderbench.__main__ import main as evaluate
+from eval.__main__ import main as evaluate
 
 
 def main(argv=None):

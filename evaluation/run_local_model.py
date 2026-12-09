@@ -6,7 +6,7 @@ whose generate(messages, item_id) method returns the model's raw response text.
 """
 import sys
 
-from orderbench.__main__ import main as evaluate
+from eval.__main__ import main as evaluate
 
 
 def main(argv=None):

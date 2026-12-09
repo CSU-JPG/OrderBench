@@ -4,8 +4,8 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'evaluation'))
-from orderbench.data import chronological_images, load_records, resolve_image, validate_record
-from orderbench.io import save_json
+from eval.data import chronological_images, load_records, resolve_image, validate_record
+from eval.io import save_json
 
 
 VIEWS = ('image_paths_left', 'image_paths_right', 'image_paths_other')
