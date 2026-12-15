@@ -1,5 +1,7 @@
 # OrderBench
 
+[![Dataset on Hugging Face](assert/dataset-badge.svg)](https://huggingface.co/datasets/CSU-JPG/OrderBench)&nbsp;&nbsp;[![Project website](assert/website-badge.svg)](https://csu-jpg.github.io/orderbench.github.io/)
+
 **A Unified Benchmark for Temporal and Causal Reasoning Across Multimodal, World-Model, and Embodied AI Systems**
 
 OrderBench evaluates three tasks on 4,000 five-frame sequences. Daily Life contains 2,000 sequences across 35 subcategories, and Robot contains 2,000 across 39.
@@ -8,9 +10,11 @@ OrderBench evaluates three tasks on 4,000 five-frame sequences. Daily Life conta
 
 ## Installation
 
-Download the repository and open Bash in its root directory. Install Git and Conda, then create the Python 3.12 environment.
+Install Git and Conda. In Bash, clone the repository and create a Python 3.12 environment. If you already have a checkout, start in its root directory and skip the first two commands.
 
 ```bash
+git clone https://github.com/CSU-JPG/OrderBench.git
+cd OrderBench
 conda create -n orderbench python=3.12 -y
 conda activate orderbench
 python -m pip install -r requirements.txt
@@ -40,9 +44,20 @@ bash data/build_data.sh --domain "$DOMAIN" --verify-images
 
 With raw input, the script checks the annotations and images, shuffles with seed 42, and validates the resulting manifest. With an existing shuffled manifest, it validates and reuses that file. Raw annotations are optional for this path. Use the released shuffled manifests for paper comparisons to preserve the selected camera views and presentation order.
 
+If you already downloaded the original files with the Hugging Face dataset card, reuse them by setting `DATA_ROOT` to the directory containing `daily/` and `robot/`. Run these commands instead of downloading again.
+
+```bash
+DOMAIN=daily
+DATA_ROOT="/path/to/OrderBench-data"
+MANIFEST="$DATA_ROOT/$DOMAIN/shuffled_${DOMAIN}.json"
+bash data/build_data.sh --data-root "$DATA_ROOT" --domain "$DOMAIN" --verify-images
+```
+
 ## Evaluate your model
 
-Each command evaluates every event in `$MANIFEST` and calculates the metrics automatically. All three tasks accept `--ids FILE` to select event IDs or `--limit N` to select the first N events.
+Keep the same Bash session so `DOMAIN` and `MANIFEST` stay set. Choose either local or API inference. Start with `--limit 1` to check your setup before running a full domain. Without a limit or ID list, each command evaluates every event in `$MANIFEST` and calculates the metrics automatically.
+
+**Task 3 subset.** The paper reports results on 300 sequences. The release contains the full domains but does not include the paper's subset IDs. To evaluate a specific subset, pass `--ids FILE` with a JSON array of event IDs for that domain, e.g. `["VideoRank_0001"]`. IDs are shared across domains. Taking the first 300 events with `--limit 300` does not reproduce the paper's selection.
 
 | Task | Model input | What is scored |
 |---|---|---|
@@ -86,7 +101,15 @@ printf '\n'
 export OPENAI_API_KEY
 ```
 
-For Task 3, also set `IMAGE_BASE_URL` and `IMAGE_MODEL` to the image endpoint and renderer ID, and export `ORDERBENCH_IMAGE_API_KEY` for a separate image endpoint. Choose an `--image-size` supported by the renderer.
+For Task 3, also configure the image endpoint and renderer. Choose an `--image-size` supported by the renderer.
+
+```bash
+read -rp "Image API base URL: " IMAGE_BASE_URL
+read -rp "Image model ID: " IMAGE_MODEL
+read -rsp "Image API key: " ORDERBENCH_IMAGE_API_KEY
+printf '\n'
+export ORDERBENCH_IMAGE_API_KEY
+```
 
 ```bash
 bash evaluation/evaluate_api.sh --task task1 --condition all --shuffled "$MANIFEST" \
