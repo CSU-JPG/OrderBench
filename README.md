@@ -2,8 +2,6 @@
 
 **A Unified Benchmark for Temporal and Causal Reasoning Across Multimodal, World-Model, and Embodied AI Systems**
 
-[Dataset on Hugging Face](https://huggingface.co/datasets/CSU-JPG/OrderBench) · [Data preparation](data/README.md) · [Evaluation guide](evaluation/README.md)
-
 OrderBench evaluates three tasks on 4,000 five-frame sequences. Daily Life contains 2,000 sequences across 35 subcategories, and Robot contains 2,000 across 39.
 
 ![OrderBench overview showing the three tasks](assert/overview.webp)
