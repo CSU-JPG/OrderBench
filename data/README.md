@@ -6,7 +6,9 @@ Run the commands from the repository root. Prepare one domain at a time. Daily L
 
 ## Prepare a domain
 
-Place a prepared manifest at `data/daily/shuffled_daily.json` or `data/robot/shuffled_robot.json` and keep the event image directories beside it. Download both domain directories from the OrderBench Hugging Face release using the [download instructions](../README.md#prepare-the-data).
+Run `python data/download.py` to download both domains from [CSU-JPG/OrderBench on Hugging Face](https://huggingface.co/datasets/CSU-JPG/OrderBench). The downloader places `shuffled_daily.json` in `data/daily/` and `shuffled_robot.json` in `data/robot/`, alongside the original image directories. The Parquet files in `viewer/` contain previews and are skipped during evaluation downloads.
+
+To use another dataset repository, pass `--repo-id OWNER/REPOSITORY`, pass its Hugging Face dataset page URL with `--repo-url`, or set `ORDERBENCH_DATASET_REPO`. A command-line argument takes precedence over the environment variable. See the [download instructions](../README.md#prepare-the-data) for single-domain downloads and revision pinning.
 
 To build a new manifest, start with five chronological images per event and a UTF-8 JSON array in `raw_daily.json` or `raw_robot.json`. For example, the following record describes the images under `data/daily/sunflower/`.
 

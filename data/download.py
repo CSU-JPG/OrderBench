@@ -1,23 +1,28 @@
-"""Download OrderBench data from a user-specified Hugging Face dataset repository."""
+"""Download OrderBench manifests and original frames from Hugging Face."""
 import argparse
 import os
 from pathlib import Path
 from urllib.parse import urlsplit
 
+DEFAULT_REPO_ID = 'CSU-JPG/OrderBench'
+
 
 def main(argv=None):
-    parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--repo-id', '--repo-url', default=os.environ.get('ORDERBENCH_DATASET_REPO'),
-                        help='Hugging Face dataset page URL or ID (organization/dataset), or set ORDERBENCH_DATASET_REPO')
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        '--repo-id', '--repo-url',
+        default=os.environ.get('ORDERBENCH_DATASET_REPO') or DEFAULT_REPO_ID,
+        help=f'Hugging Face dataset URL or ID (default: ORDERBENCH_DATASET_REPO or {DEFAULT_REPO_ID})',
+    )
     parser.add_argument('--revision',default='main',help='Use a dataset commit hash for reproducibility')
     parser.add_argument('--local-dir',default=str(Path(__file__).resolve().parent),
                         help='Dataset directory for daily/ and robot/ (default: this data directory)')
     parser.add_argument('--include',nargs='+',default=['daily/**','robot/**'],
                         help='HF allow_patterns (default: daily/** robot/**)')
     args=parser.parse_args(argv)
-    if not args.repo_id or not args.repo_id.strip():
-        parser.error('Provide --repo-url, --repo-id, or set ORDERBENCH_DATASET_REPO; no download was attempted.')
     repo_id = args.repo_id.strip()
+    if not repo_id:
+        parser.error('The dataset URL or ID cannot be empty.')
     if '://' in repo_id:
         url = urlsplit(repo_id)
         parts = url.path.strip('/').split('/')

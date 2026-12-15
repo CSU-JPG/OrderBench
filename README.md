@@ -2,6 +2,8 @@
 
 **A Unified Benchmark for Temporal and Causal Reasoning Across Multimodal, World-Model, and Embodied AI Systems**
 
+[Dataset on Hugging Face](https://huggingface.co/datasets/CSU-JPG/OrderBench) · [Data preparation](data/README.md) · [Evaluation guide](evaluation/README.md)
+
 OrderBench evaluates three tasks on 4,000 five-frame sequences. Daily Life contains 2,000 sequences across 35 subcategories, and Robot contains 2,000 across 39.
 
 ![OrderBench overview showing the three tasks](assert/overview.webp)
@@ -20,12 +22,13 @@ This environment runs API inference and all three scorers. For a local model wit
 
 ## Prepare the data
 
-**Hugging Face release.** Paste the OrderBench dataset page URL at the prompt. The downloader places the manifests and images under `data/daily/` and `data/robot/`. To pin a dataset version, add `--revision COMMIT_HASH` to the download command.
+**Hugging Face release.** Run the following command to download the manifests and original frames from [CSU-JPG/OrderBench](https://huggingface.co/datasets/CSU-JPG/OrderBench) into `data/daily/` and `data/robot/`.
 
 ```bash
-read -rp "OrderBench Hugging Face dataset URL: " DATASET_URL
-python data/download.py --repo-url "$DATASET_URL"
+python data/download.py
 ```
+
+To download a single domain, add `--include 'daily/**'` or `--include 'robot/**'`. To pin a dataset version, add `--revision COMMIT_HASH`.
 
 **Your own annotations.** Place `raw_daily.json` and its images in `data/daily/`, or `raw_robot.json` and its images in `data/robot/`. Each record contains an event ID, its category and subcategory, a global description, and five image paths in chronological order. See the [annotation example](data/README.md#prepare-a-domain).
 
