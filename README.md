@@ -108,10 +108,4 @@ The local and API commands use the same Task 1 and Task 2 prompt variants for co
 
 Each command creates `results/<task>/<model-or-run-name>_<number>/`. Use `--results-root DIR` to change the output location. Open `run.json` for the run status and `truth.json` for the exact events selected.
 
-| Task | Output inside the run directory |
-|---|---|
-| Task 1 | Each `ordering-*` condition contains `predictions.json`, `metrics.json` and per-event `metrics.csv`. |
-| Task 2 | `progress/` contains the predictions and the same ranking reports as Task 1, including exact accuracy, L, K and P. |
-| Task 3 | `future-frame/generated/` contains the images. `future-frame/metrics.json` reports CLIP, LPIPS, SSIM and the number of successfully scored image pairs. |
-
 See the [metrics guide](evaluation/README.md#metrics) to rescore saved predictions.
