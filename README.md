@@ -1,6 +1,6 @@
 # OrderBench
 
-[![Dataset on Hugging Face](assert/dataset-badge.svg)](https://huggingface.co/datasets/CSU-JPG/OrderBench)&nbsp;&nbsp;[![Project website](assert/website-badge.svg)](https://csu-jpg.github.io/orderbench.github.io/)
+[![arXiv](assert/arxiv-badge.svg)](https://arxiv.org/abs/2612.24283)&nbsp;&nbsp;[![Dataset on Hugging Face](assert/dataset-badge.svg)](https://huggingface.co/datasets/CSU-JPG/OrderBench)&nbsp;&nbsp;[![Project website](assert/website-badge.svg)](https://csu-jpg.github.io/orderbench.github.io/)
 
 **A Unified Benchmark for Temporal and Causal Reasoning Across Multimodal, World-Model, and Embodied AI Systems**
 
